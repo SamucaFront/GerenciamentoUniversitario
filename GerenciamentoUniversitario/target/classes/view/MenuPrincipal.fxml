@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MenuPrincipalController">
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu mnemonicParsing="false" text="Cadastros">
+                    <items>
+                        <MenuItem mnemonicParsing="false" text="Cursos" onAction="#handleAbrirCursos"/>
+                        <MenuItem mnemonicParsing="false" text="Professores" onAction="#handleAbrirProfessores"/>
+                        <MenuItem mnemonicParsing="false" text="Disciplinas" onAction="#handleAbrirDisciplinas"/>
+                        <MenuItem mnemonicParsing="false" text="Turmas" onAction="#handleAbrirTurmas"/>
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Ajuda">
+                    <items>
+                        <MenuItem mnemonicParsing="false" text="Sobre" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <VBox fx:id="mainVBox" alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
+            <Label text="Bem-vindo ao Sistema de Gerenciamento Universitário!" style="-fx-font-size: 20px;"/>
+            <Label text="Use o menu 'Cadastros' para iniciar." style="-fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+</BorderPane>

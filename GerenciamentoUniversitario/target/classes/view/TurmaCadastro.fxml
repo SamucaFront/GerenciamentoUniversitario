@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.TurmaController">
+
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+
+    <Label text="Cadastro de Turmas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES"/>
+            <ColumnConstraints hgrow="SOMETIMES"/>
+        </columnConstraints>
+
+        <Label text="Semestre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSemestre" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Horário:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHorario" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Disciplina:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbDisciplina" prefWidth="300" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Professor:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbProfessor" prefWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Novo" onAction="#novo"/>
+        <Button text="Salvar" onAction="#salvar" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Remover" onAction="#remover" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Atualizar Lista" onAction="#atualizarLista"/>
+    </HBox>
+
+    <!-- TABELA DE TURMAS -->
+    <TableView fx:id="tabela" prefHeight="320" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60" />
+            <TableColumn fx:id="colSemestre" text="Semestre" prefWidth="100"/>
+            <TableColumn fx:id="colHorario" text="Horário" prefWidth="130"/>
+            <TableColumn fx:id="colDisciplina" text="Disciplina" prefWidth="300"/>
+            <TableColumn fx:id="colProfessor" text="Professor" prefWidth="250"/>
+        </columns>
+    </TableView>
+
+</VBox>
